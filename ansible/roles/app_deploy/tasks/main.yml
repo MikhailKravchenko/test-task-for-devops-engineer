@@ -1,0 +1,37 @@
+---
+- name: Ensure application directory exists
+  ansible.builtin.file:
+    path: /opt/test-task-app
+    state: directory
+    mode: "0755"
+
+- name: Copy Dockerfile
+  ansible.builtin.copy:
+    src: Dockerfile
+    dest: /opt/test-task-app/Dockerfile
+    mode: "0644"
+
+- name: Copy docker-compose.yml
+  ansible.builtin.copy:
+    src: docker-compose.yml
+    dest: /opt/test-task-app/docker-compose.yml
+    mode: "0644"
+
+- name: Copy nginx configuration
+  ansible.builtin.copy:
+    src: nginx/nginx.conf
+    dest: /opt/test-task-app/nginx/nginx.conf
+    mode: "0644"
+
+- name: Copy python application sources
+  ansible.builtin.copy:
+    src: python/
+    dest: /opt/test-task-app/python/
+    mode: "0644"
+    directory_mode: "0755"
+
+- name: Run docker-compose to start application
+  ansible.builtin.command: docker-compose up -d --build
+  args:
+    chdir: /opt/test-task-app
+
